@@ -1,0 +1,125 @@
+# Maltrail Configuration File
+# See https://github.com/stamparm/maltrail for documentation
+
+sensor:
+  # Network interfaces to monitor (use "any" for all interfaces)
+  monitor_interfaces:
+    - any
+
+  # Capture buffer size in bytes (default: 10MB)
+  capture_buffer_size: 10485760
+
+  # Number of packet processing workers (default: number of CPU cores)
+  worker_count: 0  # 0 = auto-detect
+
+  # BPF filter for packet capture
+  capture_filter: "udp or (tcp and (tcp[tcpflags] == tcp-syn or port 80 or port 443))"
+
+  # Enable heuristic detection (port scanning, DNS exhaustion, etc.)
+  use_heuristics: true
+
+  # Check Host header domains against trails
+  check_host_domains: true
+
+  # Flag requests without Host header as suspicious
+  check_missing_host: true
+
+  # Maximum bytes to capture per packet
+  snap_len: 65535
+
+  # Packet capture timeout
+  capture_timeout: 100ms
+
+  # Sensor name (default: hostname)
+  sensor_name: ""
+
+  # Plugins to load
+  plugins: []
+
+server:
+  # HTTP server bind address
+  http_address: "0.0.0.0"
+
+  # HTTP server port
+  http_port: 8338
+
+  # Enable HTTPS
+  use_ssl: false
+
+  # SSL certificate file (required if use_ssl is true)
+  ssl_cert_file: ""
+
+  # SSL private key file (required if use_ssl is true)
+  ssl_key_file: ""
+
+  # UDP log receiver bind address
+  udp_address: "0.0.0.0"
+
+  # UDP log receiver port
+  udp_port: 8337
+
+  # Enable trail updates on the server
+  update_trails: false
+
+  # Session expiration time in hours
+  session_expiration_hours: 24
+
+  # Directory containing web assets
+  html_dir: "./html"
+
+logging:
+  # Directory for log files
+  log_dir: "./logs"
+
+  # Remote log server address (host:port) for UDP logging
+  log_server: ""
+
+  # Syslog server address (host:port) for CEF format logging
+  syslog_server: ""
+
+  # Logstash server address (host:port) for JSON logging
+  logstash_server: ""
+
+  # Disable local log file storage
+  disable_local_storage: false
+
+  # Enable console output
+  console: false
+
+  # Regex for extracting severity from remote logs
+  remote_severity_regex: ""
+
+trails:
+  # Path to trails database file
+  trails_file: "~/.maltrail/trails.csv"
+
+  # Trail update interval
+  update_period: 24h
+
+  # Remote trails server URL (for downloading pre-compiled trails)
+  update_server: ""
+
+  # Directory for custom trail files
+  custom_trails_dir: "./trails/custom"
+
+  # URL for remote custom trails
+  custom_trails_url: ""
+
+  # List of disabled feed names
+  disabled_feeds: []
+
+  # Minimum number of feeds required for IP-based trails
+  ip_minimum_feeds: 3
+
+  # Enable online feed updates
+  use_feed_updates: true
+
+# User accounts
+# Password hash is SHA-256 of the password
+# UID 0 = admin, other values = regular user
+# NetFilter: * = all networks, or comma-separated IP prefixes
+users:
+  - username: admin
+    password_hash: "9ab3cd9d67bf49d01f6a2e33571f9bf638b7e32953c4c688cf39064b6586e9b2"  # changeme!
+    uid: 0
+    net_filter: "*"
